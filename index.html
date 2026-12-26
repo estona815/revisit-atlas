@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Revisit Atlas · Can a quiet marsh fool you?</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><nav class="wrap" aria-label="Field notebook"><div class="brand"><svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#114e47"/><path d="M6 13Q16 12 21 21Q25 13 36 12Q25 17 21 29Q17 21 6 13" fill="#ffe0a3"/><path d="M10 28h7m-6 3h13" stroke="#fff"/></svg><span class="word">Revisit Atlas</span><span class="tag">Field exercise 01</span></div><div class="navlinks"><a href="#model">Test the model</a><a href="#methods" id="open">Field notes ↗</a></div></nav></header>
+<main class="wrap"><div class="intro"><div class="micro">Wetland ecology &nbsp; / &nbsp; Synthetic survey</div>
+<h1>Which marsh hosts birds at more sites?</h1>
+<p>Survey one species at 24 stations. Make a prediction, repeat the visits, then reveal where the birds actually were.</p></div>
+<section aria-label="Repeated visits"><div class="pick" role="group" aria-label="First-visit prediction"><span class="micro">First impression</span><button data-pick="0">Reed Basin</button><button data-pick="1">Open Inlet</button><button data-pick="2">Too soon to tell</button><span class="response" id="response" aria-live="polite"></span></div>
+<div class="toolbar">
+<div class="visits" role="group" aria-label="Cumulative surveys"><span class="micro">Visits per site</span>
+<button class="step" data-v="1" aria-label="Through visit 1">1</button><button class="step" data-v="2" aria-label="Through visit 2">2</button><button class="step" data-v="3" aria-label="Through visit 3">3</button><button class="step" data-v="4" aria-label="Through visit 4">4</button></div>
+<div class="action"><button class="btn ghost" id="reveal">Reveal occupancy</button><button id="next" class="btn primary">Visit both again →</button></div></div>
+<div class="boards" id="boards"></div>
+<div class="legend"><span><i class="icon hit" id="seen"></i>Detected</span><span><i class="icon" id="silent"></i><span id="zero">No detection</span></span><span id="key" hidden><i id="miss" class="icon missed"></i>Present but missed</span><button id="reset">Reset survey</button></div>
+<div class="conclusion"><div aria-live="polite" aria-atomic="true"><h2 id="lead"></h2><p id="lesson"></p></div><div class="trace" aria-live="polite" aria-atomic="true"><div class="micro" id="station"></div><div class="tracks" id="record"></div><div class="fine" id="status"></div></div></div>
+<div class="data"><span class="fine muted">Select a station to inspect it. &nbsp; 1 = detected &nbsp; 0 = missed or absent &nbsp; · = unvisited</span><button id="save">↓ Export visible CSV</button></div>
+</section>
+<section id="model" class="model"><div class="micro rust">A separate probability experiment</div><h2>When does another visit help?</h2>
+<div class="two"><div><p>Suppose a bird uses a site throughout the survey. Change the chance of spotting it on one visit. What if the same blind spot hides it every time?</p>
+<label class="slider" for="p"><span class="line">Single-visit detection probability <output id="pv" for="p"></output></span><input id="p" type="range" min="0" max="100" value="35" step="1"></label>
+<div class="fine muted">The slider changes the model only. It does not fit or rewrite the example survey.</div></div>
+<div class="plots" aria-live="polite"><span class="micro" id="ptitle"></span>
+<div><b>Independent visits</b> <span class="formula">1 − (1 − p)ᵏ</span><div class="track"><div><i id="barA"></i></div><output id="free"></output></div></div>
+<div><b>Perfectly linked visits</b> <span class="formula">p</span><div class="track"><div><i id="barB"></i></div><output id="linked"></output></div></div>
+<p id="gap" class="fine"></p></div></div>
+</section>
+<details id="methods"><summary>Field notes, assumptions &amp; sources</summary>
+<p><strong>What counts?</strong> Occupancy is the proportion of stations used by the focal species during a fixed survey window. One encounter and four encounters at a station both count as one detected site. The same individual could use more than one station. These histories tell us nothing directly about the number of birds.</p>
+<p><strong>How the exercise works.</strong> The two marshes are fictional. Your optional prediction stays on this page and clears on reset. We set a presence key for each station and wrote four binary observations to illustrate a reversal. There are no field data, random draws or fitted estimates. Each visit covers every station. Unvisited cells are excluded from the CSV. Reveal occupancy to include the synthetic key. A blank result after four real visits would still need investigation.</p>
+<p><strong>Why the formula works.</strong> Assume occupancy stays fixed, no misidentifications, equal detection probability p at an occupied site on each visit, and conditional independence. Missing every time has probability (1 − p)ᵏ, so its complement is the probability of seeing the species at least once. Under perfect dependence a single hidden visibility state, visible with probability p, controls all visits. The two cases illustrate contrasting assumptions, without estimating the chance of occupancy after silence.</p>
+<p><strong>Field decision.</strong> Record effort, observer, timing and habitat. If repeated visits share a blind spot, vary the observation point or method while documenting changes and keeping site definitions consistent. The example does not establish a cause, a real habitat ranking or a conservation priority.</p>
+<ul><li><a href="https://www.usgs.gov/publications/estimating-site-occupancy-rates-when-detection-probabilities-are-less-one">MacKenzie et al. (2002), Ecology</a> &mdash; separating presence from detection in repeated surveys.</li>
+<li><a href="https://www.usgs.gov/publications/designing-occupancy-studies-general-advice-and-allocating-survey-effort">MacKenzie &amp; Royle (2005), Journal of Applied Ecology</a> &mdash; planning survey effort and revisits.</li>
+<li><a href="https://www.birds.cornell.edu/landtrust/bird-monitoring-methods/">Cornell Lab of Ornithology, Bird Monitoring Methods</a> &mdash; practical background on bird surveys.</li></ul>
+<p><strong>AI disclosure.</strong> ESTONA commissioned this educational entry. OpenAI ChatGPT and Codex designed the exercise, drafted the text and synthetic histories, created the vector artwork, wrote the software and ran checks. No participant fieldwork or independent scientific review is claimed.</p></details></main>
+<footer class="wrap">Revisit Atlas &nbsp; / &nbsp; ESTONA &nbsp; · &nbsp; All examples are synthetic &nbsp; · &nbsp; AI-assisted &nbsp; · &nbsp; Works offline</footer><script src="survey.js"></script><script src="app.js"></script></body></html>
